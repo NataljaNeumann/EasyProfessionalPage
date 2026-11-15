@@ -308,11 +308,13 @@
         <pre class="box-gray-right" dir="ltr">
 <bdo dir="ltr" translate="no">&lt;!DOCTYPE html>
 &lt;html lang="</bdo><bdi tranalate="yes">..your language abbreviation..</bdi><bdo dir="ltr" translate="no">"
-       dir="</bdo><bdi tranalate="yes">..your text writing direction..</bdi><bdo dir="ltr" translate="no" class="notranslate">">
+      dir= "</bdo><bdi tranalate="yes">..your text writing direction..</bdi><bdo dir="ltr" translate="no" class="notranslate">">
 &lt;head>
     &lt;meta charset="UTF-8">
     &lt;title></bdo><bdi tranalate="yes">..Your title for the page..</bdi><bdo dir="ltr" translate="no" class="notranslate">&lt;/title>
     &lt;link rel="stylesheet" href="epp.css" />
+    &lt;link rel="stylesheet" href="epp-cusom.css" />
+    &lt;script type="text/javascript" src="rtl-flip-page.js" >&lt;/script>
 &lt;/head>
 &lt;body>
     &lt;div class="main">
@@ -352,6 +354,13 @@
 					<li>
 						Link to an external CSS file named <bdo  translate="no" dir="ltr">epp.css</bdo>
 					</li>
+					<li>
+						Link to your own customizations of the CSS
+					</li>
+					<li>
+						Link to the rtl-flip-page.js (this script will flip all elements for readers that translate the page to the languages of the middle east).
+					</li>
+
 				</ul>
 			</li>
             <li>
@@ -508,6 +517,7 @@
 </pre>
         <h3>Light Mode</h3>
         <p>In light mode, the background is typically light (e.g., white or soft gray), and text is dark for readability. It's the default for most websites and resembles usual experience with black text on white paper that users have in everyday life.</p>
+		<br/>
         <pre class="box-gray-left"  translate="no" dir="ltr">
 @media (prefers-color-scheme: dark) {
   body {
