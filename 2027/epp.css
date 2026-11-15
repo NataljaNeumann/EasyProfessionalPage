@@ -332,6 +332,8 @@ Project home: https://github.com/NataljaNeumann/EasyProfessionalPage
 	--grid-box-radius: calc(0.5 * var(--font-primary-size));
 	--rounded-radius: calc(0.5 * var(--font-primary-size));
 	--button-radius: 0.3em;
+	--box-border-radius: calc(0.5 * var(--font-primary-size));
+	--notch-corner-radius: calc(0.5 * var(--font-primary-size));
 
 	--header-link-thickness: 0.128em;
 	--header-link-height: 90%;
@@ -1557,6 +1559,25 @@ table tbody tr:nth-child(even) {
 	clear: both;
 }
 
+.box-gray,
+.box-gray-left,
+.box-gray-right,
+.box-accent,
+.box-accent-left,
+.box-accent-right,
+.box-accent-alt,
+.box-accent-alt-left,
+.box-accent-alt-right
+{
+	background-color: var(--color-box-gray-bg);
+	color: var(--color-box-gray-text);
+	padding: var(--padding-box);
+	margin-bottom: var(--spacing-element);
+	clear: both;
+	border-radius: var(--box-border-radius);
+}
+
+
 /* formatting of the first box of the page */
 .main > .box-gray:first-child:has(> nav:first-child),
 .main > .box-gray-full:first-child:has(> nav:first-child),
@@ -2072,6 +2093,7 @@ body:has(.box-gray-wide) {
 	padding: var(--padding-box);
 	margin-bottom: var(--spacing-element);
 	clear: both;
+	border-radius: var(--box-border-radius);
 }
 
 /*
@@ -2187,6 +2209,22 @@ body:has(.box-gray-wide) {
 	margin-bottom: var(--spacing-element);
 	clear: both;
 }
+
+
+.notch:dir(ltr),
+.notch-alt:dir(ltr),
+.notch-strong:dir(ltr),
+.notch-alt-strong:dir(ltr) {
+	border-top-left-radius: var(--notch-corner-radius);
+}
+
+.notch:dir(rtl),
+.notch-alt:dir(rtl),
+.notch-strong:dir(rtl),
+.notch-alt-strong:dir(rtl) {
+	border-top-right-radius: var(--notch-corner-radius);
+}
+
 
 /* ================================ 
 	Forms
