@@ -357,6 +357,7 @@ Project home: https://github.com/NataljaNeumann/EasyProfessionalPage
 
 		/* main colors: the text and the background of text */
 		--color-bg-main: Canvas;
+		--color-bg-main-overlay: color-mix(in srgb, Canvas 80%, transparent);
 		--brush-bg-main: Canvas;
 		--color-bg-outside: Canvas;
 		--brush-bg-outside: Canvas;
@@ -559,6 +560,7 @@ Project home: https://github.com/NataljaNeumann/EasyProfessionalPage
 
 		/* main colors: the text and the background of text */
 		--color-bg-main: #f5f7fa;
+		--color-bg-main-overlay: #f5f7faa0;
 		--brush-bg-main: var(--color-bg-main); /* solid color, repeating image or gradient/repeating pattern */
 		--color-bg-outside: #e0e6ed;
 		--brush-bg-outside: var(--color-bg-outside); /* solid color, repeating image or gradient/repeating pattern */
@@ -698,6 +700,7 @@ Project home: https://github.com/NataljaNeumann/EasyProfessionalPage
 
 		/* main colors: the text and the background of text */
 		--color-bg-main: #1e1e1e;
+		--color-bg-main-overlay: #1e1e1ea0;
 		--brush-bg-main: var(--color-bg-main); /* solid color, repeating image or gradient/repeating pattern */
 		--color-bg-outside: #2c2c2c;
 		--brush-bg-outside: var(--color-bg-outside); /* solid color, repeating image or gradient/repeating pattern */
@@ -2571,7 +2574,7 @@ nav.menu li ul a:hover {
 
 /* sub-elements with half-transparent backgrounds */
 .image-overlay-content {
-	background-color: rgba(255, 255, 255, 0.7);
+	background-color: var(--color-bg-main-overlay);
 	padding: 0.4em var(--padding-box) calc(0.3 * var(--font-primary-size)) var(--padding-box);
 	border-radius: 0;
 	font-size: calc(0.9 * var(--font-primary-size));
@@ -2631,7 +2634,7 @@ nav.menu li ul a:hover {
 	right: 0;
 	height: 30%;
 	z-index: 1;
-	background: linear-gradient(to top, rgba(255, 255, 255, 0.7), transparent);
+	background: linear-gradient(to top, var(--color-bg-main-overlay), transparent);
 }
 
 
@@ -2647,7 +2650,7 @@ nav.menu li ul a:hover {
 	position: absolute;
 	bottom: var(--padding-box);
 	inset-inline-end: var(--padding-box);
-	background-color: rgba(255, 255, 255, 0.7);
+	background-color: var(--color-bg-main-overlay);
 	padding: 0.2em 0.6em;
 	border-radius: 999em;
 	font-size: calc(0.8 * var(--font-primary-size));
@@ -2657,21 +2660,7 @@ nav.menu li ul a:hover {
 
 
 
-/* Adaptation to dark scheme */
-@media (prefers-color-scheme: Dark) {
 
-	.image-overlay-content {
-		background-color: rgba(0, 0, 0, 0.7);
-	}
-
-	.image-content:has(.image-credits)::after {
-		background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
-	}
-
-	.image-content .image-credits {
-		background-color: rgba(0, 0, 0, 0.7);
-	}
-}
 
 /* screen media optimization for image boxes with colored caption below the image */
 .image-box:has(.image-caption-gray) .image-content:has(.image-credits)::after {
@@ -2796,6 +2785,57 @@ nav.menu li ul a:hover {
 }
 
 
+--
+.box-accent-alt-wide .box-gray .image-box .image-content .image-credits,
+.box-accent-alt-wide .box-gray .image-box-left .image-content .image-credits,
+.box-accent-alt-wide .box-gray .image-box-right .image-content .image-credits,
+.box-accent-alt-full .box-gray .image-box .image-content .image-credits,
+.box-accent-alt-full .box-gray .image-box-left .image-content .image-credits,
+.box-accent-alt-full .box-gray .image-box-right .image-content .image-credits,
+.box-accent-wide .box-gray .image-box .image-content .image-credits,
+.box-accent-wide .box-gray .image-box-left .image-content .image-credits,
+.box-accent-wide .box-gray .image-box-right .image-content .image-credits,
+.box-accent-full .box-gray .image-box .image-content .image-credits,
+.box-accent-full .box-gray .image-box-left .image-content .image-credits,
+.box-accent-full .box-gray .image-box-right .image-content .image-credits {
+	background-color: var(--color-box-gray-bg-overlay);
+	color: var(--color-box-gray-text);
+}
+
+
+.box-gray-wide .box-accent .image-box .image-content .image-credits,
+.box-gray-wide .box-accent .image-box-left .image-content .image-credits,
+.box-gray-wide .box-accent .image-box-right .image-content .image-credits,
+.box-gray-full .box-accent .image-box .image-content .image-credits,
+.box-gray-full .box-accent .image-box-left .image-content .image-credits,
+.box-gray-full .box-accent .image-box-right .image-content .image-credits,
+.box-accent-alt-wide .box-accent .image-box .image-content .image-credits,
+.box-accent-alt-wide .box-accent .image-box-left .image-content .image-credits,
+.box-accent-alt-wide .box-accent .image-box-right .image-content .image-credits,
+.box-accent-alt-full .box-accent .image-box .image-content .image-credits,
+.box-accent-alt-full .box-accent .image-box-left .image-content .image-credits,
+.box-accent-alt-full .box-accent .image-box-right .image-content .image-credits {
+	background-color: var(--color-box-accent-bg-overlay);
+	color: var(--color-box-accent-text);
+}
+
+.box-gray-wide .box-accent-alt .image-box .image-content .image-credits,
+.box-gray-wide .box-accent-alt .image-box-left .image-content .image-credits,
+.box-gray-wide .box-accent-alt .image-box-right .image-content .image-credits,
+.box-gray-full .box-accent-alt .image-box .image-content .image-credits,
+.box-gray-full .box-accent-alt .image-box-left .image-content .image-credits,
+.box-gray-full .box-accent-alt .image-box-right .image-content .image-credits,
+.box-accent-wide .box-accent-alt .image-box .image-content .image-credits,
+.box-accent-wide .box-accent-alt .image-box-left .image-content .image-credits,
+.box-accent-wide .box-accent-alt .image-box-right .image-content .image-credits,
+.box-accent-full .box-accent-alt .image-box .image-content .image-credits,
+.box-accent-full .box-accent-alt .image-box-left .image-content .image-credits,
+.box-accent-full .box-accent-alt .image-box-right .image-content .image-credits {
+	background-color: var(--color-box-accent-alt-bg-overlay);
+	color: var(--color-box-accent-alt-text);
+}
+
+
 
 .image-caption:not(.image-content .image-caption):has(+ .image-credits) {
 	font-weight: bold;
@@ -2894,7 +2934,7 @@ nav.menu li ul a:hover {
 
 /* image caption, if over the picture */
 .image-content .image-caption {
-	background: linear-gradient(to top, rgba(255, 255, 255, 0.8), transparent);
+	background: linear-gradient(to top, var(--color-bg-main-overlay), transparent);
 	z-index: 10;
 	position: absolute;
 	left: 0;
@@ -2905,11 +2945,6 @@ nav.menu li ul a:hover {
 	font-size: calc( 2 * var(--font-primary-size));
 }
 
-@media (prefers-color-scheme: Dark) {
-	.image-content .image-caption {
-		background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
-	}
-}
 
 /* print-media optimization */
 @media print {
