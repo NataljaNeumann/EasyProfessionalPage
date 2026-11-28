@@ -1,4 +1,4 @@
-name: Lint Code Base
+name: Validate HTML
 
 on:
   push:
@@ -9,7 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: github/super-linter/slim@v7
-        env:
-          DEFAULT_BRANCH: main
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: Cyb3r-Jak3/html5validator-action@v7.2.0
+        with:
+          root: .
