@@ -1,0 +1,15 @@
+name: Lint Code Base
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  super-linter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/super-linter/slim@v7
+        env:
+          DEFAULT_BRANCH: main
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
