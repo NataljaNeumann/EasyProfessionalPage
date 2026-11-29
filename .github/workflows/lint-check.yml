@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: write
+
 jobs:
   super-linter:
     runs-on: ubuntu-latest
@@ -42,3 +45,12 @@ jobs:
           if failed:
               sys.exit(1)
           PY
+
+      - name: Create and push timestamp tag
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        run: |
+          tag="$(date -u +'%Y-%m-%d_%H-%M-%S')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag "$tag"
+          git push origin "$tag"
