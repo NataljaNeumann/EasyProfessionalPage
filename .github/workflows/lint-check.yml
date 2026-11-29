@@ -10,11 +10,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate XML and HTML files
-      - uses: Cyb3r-Jak3/html5validator-action@v7.2.0
-        with:
-          root: .
-
       - name: Verify documents as XML
       - run: |
           python - <<'PY'
@@ -42,3 +37,8 @@ jobs:
           if failed:
               sys.exit(1)
           PY
+
+      - name: Validate XML and HTML files
+      - uses: Cyb3r-Jak3/html5validator-action@v7.2.0
+        with:
+          root: .
