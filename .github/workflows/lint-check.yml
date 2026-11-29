@@ -9,6 +9,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Validate XML and HTML files
       - uses: Cyb3r-Jak3/html5validator-action@v7.2.0
         with:
           root: .
+
+      - name: Verify documents as XML
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          import xml.etree.ElementTree as ET
+
+          failed = False
+          extensions = {".xml", ".html", ".htm"}
+
+          for path in Path(".").rglob("*"):
+              if ".git" in path.parts or path.suffix.lower() not in extensions:
+                  continue
+
+              try:
+                  ET.parse(path)
+              except ET.ParseError as error:
+                  line, column = error.position
+                  print(f"::error file={path},line={line},col={column + 1}::{error}")
+                  failed = True
+              except (OSError, UnicodeError) as error:
+                  print(f"::error file={path}::Could not load file: {error}")
+                  failed = True
+
+          if failed:
+              sys.exit(1)
+          PY
