@@ -1,4 +1,4 @@
-name: Validate HTML
+name: Validate and Tag
 
 on:
   push:
